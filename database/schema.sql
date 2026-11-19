@@ -247,7 +247,7 @@ CREATE TABLE public.pacientes (
     eapb character varying(500) NOT NULL,
     tipo_prioridad character varying(1000) NOT NULL,
     telefono_1 character varying(15) NOT NULL,
-    telefono_2 character varying(15) NOT NULL,
+    telefono_2 character varying(15),
     direccion character varying(200) NOT NULL,
     barrio character varying(200) NOT NULL,
     localidad character varying(100) NOT NULL,

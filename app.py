@@ -1,4 +1,4 @@
-
+from database.pacientes import registrar_paciente
 from datetime import date
 import streamlit as st
 
@@ -451,11 +451,73 @@ elif pagina == "Registrar atención":
                 "para cada biológico."
             )
 
+        
         else:
             edad = calcular_edad(
                 nacimiento,
                 fecha_atencion
             )
+
+            datos_paciente = {
+                "tipo_documento": tipo_documento,
+                "numero_documento": documento.strip(),
+                "nombre_completo": nombre.strip(),
+                "fecha_nacimiento": nacimiento,
+                "sexo": sexo,
+                "genero": genero,
+                "nacionalidad": nacionalidad,
+                "regimen": regimen,
+                "eapb": eapb,
+                "tipo_prioridad": tipo_prioridad,
+                "telefono_1": telefono_1.strip(),
+                "telefono_2": telefono_2.strip() or None,
+                "direccion": direccion.strip(),
+                "barrio": barrio.strip(),
+                "localidad": localidad_residencia
+            }
+
+            resultado = registrar_paciente(datos_paciente)
+
+            if resultado["exito"]:
+
+                st.success(
+                    "¡Paciente guardado correctamente "
+                    "en PostgreSQL!"
+                )
+
+                st.markdown("### Resumen de la atención")
+
+                st.write("**Paciente:**", nombre)
+                st.write("**Documento:**", documento)
+                st.write("**Edad:**", f"{edad} años")
+
+                st.write(
+                    "**Localidad de residencia:**",
+                    localidad_residencia
+                )
+
+                st.write(
+                    "**Localidad de la jornada:**",
+                    localidad_jornada
+                )
+
+                st.write("**Jornada:**", nombre_jornada)
+                st.write("**Vacunador:**", nombre_vacunador)
+                st.write("**Fecha:**", fecha_atencion)
+
+                st.markdown("#### Dosis seleccionadas")
+
+                for biologico, dosis in tipos_dosis.items():
+                    st.write(f"💉 {biologico}: {dosis}")
+
+                st.info(
+                    "El paciente fue guardado en PostgreSQL. "
+                    "La jornada y las aplicaciones de vacunas "
+                    "todavía no se han almacenado."
+                )
+
+            else:
+                st.error(resultado["mensaje"])
 
             st.success(
                 "¡Registro validado correctamente!"
