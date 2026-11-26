@@ -3,33 +3,24 @@ from database.conexion import obtener_conexion
 
 try:
     conexion = obtener_conexion()
-
-    print("¡Conexión exitosa con PostgreSQL!")
+    print("¡Conexión exitosa con SQL Server!")
 
     cursor = conexion.cursor()
 
     cursor.execute("""
-        SELECT table_name
-        FROM information_schema.tables
-        WHERE table_schema = 'public'
-        AND table_type = 'BASE TABLE'
-        ORDER BY table_name;
+        SELECT TABLE_NAME
+        FROM INFORMATION_SCHEMA.TABLES
+        WHERE TABLE_TYPE = 'BASE TABLE'
+        ORDER BY TABLE_NAME
     """)
 
-    tablas = cursor.fetchall()
+    print("\n===== TABLAS EN VACUNAGEST =====")
 
-    print("\nTABLAS EN VACUNAGEST:")
-    for tabla in tablas:
-        print(f" - {tabla[0]}")
+    for tabla in cursor.fetchall():
+        print(tabla[0])
 
-    print(f"\nTotal de tablas: {len(tablas)}")
+    cursor.close()
+    conexion.close()
 
 except Exception as error:
-    print(f"Error de conexión: {error}")
-
-finally:
-    if "cursor" in locals():
-        cursor.close()
-
-    if "conexion" in locals():
-        conexion.close()
+    print("Error de conexión:", error)

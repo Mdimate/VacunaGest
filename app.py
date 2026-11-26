@@ -1,12 +1,51 @@
 from database.pacientes import registrar_paciente
+from interfaces.login import (
+    mostrar_login,
+    mostrar_cambio_clave,
+    cerrar_sesion
+)
 from datetime import date
 import streamlit as st
+from interfaces.gestion_usuarios import mostrar_gestion_usuarios
+
 
 st.set_page_config(
     page_title="VacunaGest | Prototipo",
     page_icon="💉",
     layout="wide"
 )
+
+# ==========================================
+# CONTROL DE AUTENTICACIÓN
+# ==========================================
+
+if "usuario" not in st.session_state:
+    st.session_state["usuario"] = None
+
+if st.session_state["usuario"] is None:
+
+    if "mensaje_login" in st.session_state:
+        st.success(st.session_state.pop("mensaje_login"))
+
+    mostrar_login()
+    st.stop()
+
+usuario = st.session_state["usuario"]
+
+if usuario["cambio_clave"]:
+    mostrar_cambio_clave()
+    st.stop()
+
+rol = usuario["rol"].strip().upper()
+
+if rol not in ("ADMINISTRADOR", "SUPERVISOR", "VACUNADOR"):
+    st.error("No tienes permisos para acceder al sistema.")
+
+    if st.button("Cerrar sesión"):
+        cerrar_sesion()
+
+    st.stop()
+
 
 # ==========================================
 # CATÁLOGOS
@@ -163,21 +202,65 @@ def validar_documento(documento):
     )
 
 
+
 # ==========================================
 # MENÚ PRINCIPAL
 # ==========================================
 
 st.title("💉 VacunaGest")
+
 st.caption(
-    "Prototipo educativo | Solo datos ficticios | "
-    "No guarda información"
+    "Sistema de gestión de jornadas de vacunación | "
+    "Entorno de pruebas - Solo datos ficticios"
 )
 
-pagina = st.sidebar.radio(
-    "Navegación",
-    ["Inicio", "Registrar atención", "Reportes"],
-    key="menu_principal"
-)
+with st.sidebar:
+
+    st.title("💉 VacunaGest")
+
+    st.divider()
+
+    st.markdown("### Bienvenido(a)")
+
+    st.write(usuario["nombre_completo"])
+
+    st.caption(f"Rol: {rol}")
+
+    st.divider()
+
+    if rol == "ADMINISTRADOR":
+        opciones = [
+            "Inicio",
+            "Registrar atención",
+            "Gestión de usuarios",
+            "Reportes"
+        ]
+
+    elif rol == "SUPERVISOR":
+        opciones = [
+            "Inicio",
+            "Reportes"
+        ]
+
+    elif rol == "VACUNADOR":
+        opciones = [
+            "Inicio",
+            "Registrar atención"
+        ]
+
+    pagina = st.radio(
+        "Navegación",
+        opciones,
+        key="menu_principal"
+    )
+
+    st.divider()
+
+    if st.button(
+        "Cerrar sesión",
+        use_container_width=True
+    ):
+        cerrar_sesion()
 
 # ==========================================
 # INICIO
@@ -562,3 +645,11 @@ elif pagina == "Reportes":
         "Próximamente: consolidados por jornada, "
         "localidad, EAPB, vacunador y biológico."
     )
+
+# ==========================================
+# GESTIÓN DE USUARIOS
+# ==========================================
+
+elif pagina == "Gestión de usuarios":
+
+    mostrar_gestion_usuarios()
