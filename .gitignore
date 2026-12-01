@@ -22,3 +22,5 @@ __pycache__/
 
 backups/
 datos_reales/
+
+restablecer_admin.py
