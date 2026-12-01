@@ -3,9 +3,10 @@ import streamlit as st
 import pandas as pd
 
 from database.usuarios import listar_usuarios
+from interfaces.registro_vacunadores import mostrar_registro_vacunadores
 
 
-def mostrar_gestion_usuarios():
+def mostrar_consulta_usuarios():
 
     # Verificar sesión y permisos
     usuario = st.session_state.get("usuario")
@@ -169,3 +170,27 @@ def mostrar_gestion_usuarios():
     st.caption(
         f"Mostrando {len(tabla)} de {total} usuarios."
     )
+
+
+def mostrar_gestion_usuarios():
+
+    usuario = st.session_state.get("usuario")
+
+    if (
+        not usuario
+        or usuario["rol"] != "ADMINISTRADOR"
+        or usuario["cambio_clave"]
+    ):
+        st.error("No tiene permisos para acceder a esta sección.")
+        return
+
+    tab1, tab2 = st.tabs([
+        "Consultar usuarios",
+        "Registrar vacunador"
+    ])
+
+    with tab1:
+        mostrar_consulta_usuarios()
+
+    with tab2:
+        mostrar_registro_vacunadores()
