@@ -1,6 +1,6 @@
 import pyodbc
 
-from database.conexion import obtener_conexion
+from config.conexion import obtener_conexion
 from database.pacientes import obtener_o_crear_paciente
 from database.jornadas import obtener_o_crear_jornada
 

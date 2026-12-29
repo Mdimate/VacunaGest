@@ -1,21 +1,26 @@
-import os
-import pyodbc
-from dotenv import load_dotenv
 
-load_dotenv()
+from config.conexion import obtener_conexion
 
+try:
+    conexion = obtener_conexion()
+    print("¡Conexión exitosa con SQL Server!")
 
-def obtener_conexion():
+    cursor = conexion.cursor()
 
-    cadena_conexion = (
-        f"DRIVER={{{os.getenv('DB_DRIVER')}}};"
-        f"SERVER={os.getenv('DB_SERVER')};"
-        f"DATABASE={os.getenv('DB_NAME')};"
-        f"Trusted_Connection={os.getenv('DB_TRUSTED_CONNECTION')};"
-        f"Encrypt={os.getenv('DB_ENCRYPT')};"
-        f"TrustServerCertificate={os.getenv('DB_TRUST_SERVER_CERTIFICATE')};"
-    )
+    cursor.execute("""
+        SELECT TABLE_NAME
+        FROM INFORMATION_SCHEMA.TABLES
+        WHERE TABLE_TYPE = 'BASE TABLE'
+        ORDER BY TABLE_NAME
+    """)
 
-    conexion = pyodbc.connect(cadena_conexion)
+    print("\n===== TABLAS EN VACUNAGEST =====")
 
-    return conexion
+    for tabla in cursor.fetchall():
+        print(tabla[0])
+
+    cursor.close()
+    conexion.close()
+
+except Exception as error:
+    print("Error de conexión:", error)

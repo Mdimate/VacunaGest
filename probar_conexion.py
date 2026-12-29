@@ -1,5 +1,5 @@
 
-from database.conexion import obtener_conexion
+from config.conexion import obtener_conexion
 
 try:
     conexion = obtener_conexion()

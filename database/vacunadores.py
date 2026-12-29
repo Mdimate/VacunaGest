@@ -4,7 +4,7 @@ import logging
 import pyodbc
 
 from argon2 import PasswordHasher
-from database.conexion import obtener_conexion
+from config.conexion import obtener_conexion
 
 ph = PasswordHasher()
 logger = logging.getLogger(__name__)

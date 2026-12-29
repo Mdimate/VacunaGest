@@ -1,5 +1,5 @@
 from datetime import date
-from database.conexion import obtener_conexion
+from config.conexion import obtener_conexion
 from database.pacientes import obtener_o_crear_paciente
 
 conexion = None

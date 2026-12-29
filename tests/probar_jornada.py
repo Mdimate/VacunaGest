@@ -1,5 +1,5 @@
 from datetime import date
-from database.conexion import obtener_conexion
+from config.conexion import obtener_conexion
 from database.jornadas import obtener_o_crear_jornada
 
 conexion = None

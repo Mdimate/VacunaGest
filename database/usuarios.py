@@ -1,7 +1,7 @@
 
 import pyodbc
 from argon2 import PasswordHasher
-from database.conexion import obtener_conexion
+from config.conexion import obtener_conexion
 from argon2.exceptions import VerifyMismatchError
 
 ph = PasswordHasher()

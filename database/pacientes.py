@@ -1,6 +1,6 @@
 
 import pyodbc
-from database.conexion import obtener_conexion
+from config.conexion import obtener_conexion
 
 
 def registrar_paciente(datos):
